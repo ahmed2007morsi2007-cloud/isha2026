@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy 2026 Isha</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Cairo:wght@400;600&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      height: 100vh;
+      background: radial-gradient(circle at top, #2b1055, #0f0c29, #000);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cairo', sans-serif;
+      color: #fff;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('https://www.transparenttextures.com/patterns/stardust.png');
+      opacity: 0.4;
+      animation: stars 60s linear infinite;
+    }
+
+    @keyframes stars {
+      from { background-position: 0 0; }
+      to { background-position: 10000px 5000px; }
+    }
+
+    .card {
+      position: relative;
+      width: min(92%, 420px);
+      padding: 40px 30px 50px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.02));
+      backdrop-filter: blur(18px);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+      text-align: center;
+      animation: float 6s ease-in-out infinite;
+      z-index: 10;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+
+    .year {
+      font-family: 'Playfair Display', serif;
+      font-size: 64px;
+      letter-spacing: 4px;
+      background: linear-gradient(90deg, #ffd89b, #fda085);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: glow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px rgba(255,216,155,0.3); }
+      to { text-shadow: 0 0 28px rgba(253,160,133,0.8); }
+    }
+
+    .name {
+      margin-top: 10px;
+      font-size: 38px;
+      font-weight: 600;
+      color: #ffd1e8;
+    }
+
+    .message {
+      margin-top: 22px;
+      line-height: 1.9;
+      font-size: 18px;
+      color: #f5f5f5;
+      opacity: 0;
+      animation: fadeIn 3s ease forwards;
+      animation-delay: 1.5s;
+      position: relative;
+      z-index: 10;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    .heart, .flower {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      opacity: 0.8;
+    }
+
+    .heart {
+      background: #ff4d6d;
+      transform: rotate(45deg);
+      animation: rise 6s linear infinite;
+    }
+
+    .heart::before, .heart::after {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: #ff4d6d;
+      border-radius: 50%;
+    }
+
+    .heart::before { left: -7px; }
+    .heart::after { top: -7px; }
+
+    @keyframes rise {
+      from { transform: translateY(0) rotate(45deg); opacity: 0.9; }
+      to { transform: translateY(-120vh) rotate(45deg); opacity: 0; }
+    }
+
+    .flower {
+      background: radial-gradient(circle, #ffb6c1, #ff69b4);
+      border-radius: 50%;
+      animation: floatFlower 8s linear infinite;
+    }
+
+    @keyframes floatFlower {
+      from { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+      to { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+    }
+
+    footer {
+      margin-top: 26px;
+      font-size: 14px;
+      color: #ddd;
+      opacity: 0.7;
+      position: relative;
+      z-index: 10;
+    }
+
+    .countdown {
+      position: absolute;
+      top: 10px;
+      width: 100%;
+      text-align: center;
+      font-size: 24px;
+      color: #ffd700;
+      z-index: 10;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="countdown" id="countdown">3...2...1...2026 🎆</div>
+
+  <div class="card">
+    <div class="year">2026</div>
+    <div class="name">Isha ✨</div>
+    <div class="message">
+      A new year, but my love for you is timeless and constant.<br>
+      With every number in 2026, I choose you again,<br>
+      promising to be your safety, your laughter, and your peace.<br><br>
+      Isha… you are the most beautiful beginning of every year,<br>
+      and the most beautiful story my heart writes endlessly.❤️
+    </div>
+    <footer>Happy New Year My Love</footer>
+  </div>
+
+  <audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.bottom = '-20px';
+      heart.style.animationDuration = 4 + Math.random() * 4 + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }
+
+    function createFlower() {
+      const flower = document.createElement('div');
+      flower.classList.add('flower');
+      flower.style.left = Math.random() * 100 + 'vw';
+      flower.style.bottom = '-20px';
+      flower.style.width = 10 + Math.random() * 20 + 'px';
+      flower.style.height = flower.style.width;
+      flower.style.animationDuration = 6 + Math.random() * 4 + 's';
+      document.body.appendChild(flower);
+      setTimeout(() => flower.remove(), 10000);
+    }
+
+    setInterval(createHeart, 450);
+    setInterval(createFlower, 500);
+
+    // Countdown animation
+    let countdown = document.getElementById('countdown');
+    let counter = 3;
+    let interval = setInterval(() => {
+      if(counter > 0){
+        countdown.innerText = counter + '...';
+        counter--;
+      } else {
+        countdown.innerText = '2026 🎆';
+        clearInterval(interval);
+      }
+    }, 1000);
+  </script>
+
+</body>
+</html>
